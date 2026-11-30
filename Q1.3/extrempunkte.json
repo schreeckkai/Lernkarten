@@ -1,0 +1,136 @@
+[
+  {
+    "type": "multiple-choice",
+    "front": "Gegeben ist \\(f(x)=x^3-3x^2-9x+2\\). Mit welchem Weg bestimmst du alle Extremstellen?",
+    "options": [
+      "\\(f'\\) bilden, normieren auf \\(x^2-2x-3=0\\), pq-Formel: \\(x=3\\) und \\(x=-1\\)",
+      "\\(f''(x)=0\\) lösen - die Extremstellen stecken in der zweiten Ableitung",
+      "pq-Formel direkt auf \\(f(x)\\) anwenden",
+      "Nullstellen von \\(f\\) berechnen und als Extremstellen notieren"
+    ],
+    "correct": 0,
+    "back": "Richtig! \\(f'(x)=3x^2-6x-9\\), normiert \\(x^2-2x-3=0\\), pq-Formel: \\(x=1\\pm 2\\), also <b>3 und −1</b>. Mit y-Werten: <b>HP \\((-1\\mid 7)\\), TP \\((3\\mid -25)\\)</b>.<br><br>Die Kandidaten liefert <b>\\(f'(x)=0\\)</b>, nicht \\(f''(x)=0\\). Und die pq-Formel greift nur bei quadratischen Gleichungen - auf \\(f\\) selbst (Grad 3) passt sie nicht."
+  },
+  {
+    "type": "multiple-choice",
+    "front": "Gegeben ist \\(f(x)=3x^4+8x^3-18x^2+1\\). Wie findest du alle Kandidaten für Extremstellen?",
+    "options": [
+      "\\(f'\\) ausklammern: \\(f'(x)=12x\\,(x^2+2x-3)\\), Satz vom Nullprodukt und pq-Formel: \\(x=-3,\\ 0,\\ 1\\)",
+      "pq-Formel direkt auf \\(f'(x)=12x^3+24x^2-36x\\) anwenden",
+      "Nur die pq-Lösungen der Klammer notieren: \\(x=-3\\) und \\(x=1\\)",
+      "\\(f(x)=0\\) lösen - dort wechselt das Monotonieverhalten"
+    ],
+    "correct": 0,
+    "back": "Richtig! \\(f'\\) hat kein Absolutglied, also x ausklammern: <b>\\(12x(x^2+2x-3)=0\\)</b>. Satz vom Nullprodukt: \\(x=0\\) oder Klammer null, pq-Formel: \\(x=-1\\pm 2\\). Kandidaten <b>−3, 0, 1</b>, Ergebnis <b>TP \\((-3\\mid -134)\\), HP \\((0\\mid 1)\\), TP \\((1\\mid -6)\\)</b>.<br><br>Wer nicht ausklammert, <b>verliert den Kandidaten \\(x=0\\)</b> - der häufigste Fehler bei Grad 4."
+  },
+  {
+    "type": "multiple-choice",
+    "front": "Gegeben ist \\(f(x)=3\\sin(2x)+1\\). Wie bestimmst du alle Hochpunkte, ohne abzuleiten?",
+    "options": [
+      "Hochwert \\(4\\) ablesen (Mittellinie plus Amplitude), Hochstellen aus \\(\\sin(2x)=1\\): alle \\(\\left(\\tfrac{\\pi}{4}+\\pi k\\mid 4\\right)\\)",
+      "Ableiten und \\(f'(x)=0\\) lösen - ohne Ableitung geht es nicht",
+      "Nur \\(\\left(\\tfrac{\\pi}{4}\\mid 4\\right)\\) angeben",
+      "Hochwert ist die Amplitude 3"
+    ],
+    "correct": 0,
+    "back": "Richtig! Amplitude 3, Mittellinie \\(y=1\\), also Hochwert <b>4</b>. \\(\\sin(2x)=1\\iff 2x=\\tfrac{\\pi}{2}+2k\\pi\\), also <b>\\(x=\\tfrac{\\pi}{4}+\\pi k\\)</b> - wegen \\(b=2\\) wiederholt sich der Hochpunkt alle \\(\\pi\\).<br><br>Ableiten wäre erlaubt, aber unnötig: Bei sinusförmigen Funktionen stecken alle Extrempunkte in Amplitude, Mittellinie und Periode. Und die Amplitude ist der Ausschlag - der Hochwert liegt bei Mittellinie <b>plus</b> Amplitude."
+  },
+  {
+    "type": "multiple-choice",
+    "front": "Ein Schüler sieht \\(f(x)=(2x-8)\\cdot e^{0{,}5x}\\), setzt \\(2x-8=0\\) und behauptet: \\(x=4\\) ist Extremstelle. Was stimmt?",
+    "options": [
+      "Falsch - es gilt \\(f'(x)=e^{0{,}5x}\\,(x-2)\\), die einzige Extremstelle ist \\(x=2\\)",
+      "Richtig - Nullstellen des Polynomfaktors sind immer Extremstellen",
+      "Die Extremstellen sind die Lösungen von \\(e^{0{,}5x}=0\\)",
+      "Es gibt keine Extremstelle, weil der e-Term nie null wird"
+    ],
+    "correct": 0,
+    "back": "Richtig erkannt! Produkt- und Kettenregel: \\(f'(x)=2e^{0{,}5x}+0{,}5\\,(2x-8)\\,e^{0{,}5x}=e^{0{,}5x}(x-2)\\). Der e-Term ist nie null, also Klammer null: <b>\\(x=2\\)</b>, VZW von − nach +: <b>TP \\((2\\mid -4e)\\approx(2\\mid -10{,}87)\\)</b>.<br><br>Die Falle: <b>Die Nullstelle eines Faktors von \\(f\\) ist keine Extremstelle.</b> Extremstellen stecken in \\(f'\\), nicht in Faktoren von \\(f\\). Und \\(e^{0{,}5x}=0\\) hat keine Lösung."
+  },
+  {
+    "type": "multiple-choice",
+    "front": "An der Kandidatenstelle \\(x_0=3\\) gilt \\(f'(3)=0\\). Wie begründest du die Art des Extrempunkts?",
+    "options": [
+      "Teststellen links und rechts von 3 in \\(f'\\) einsetzen und den Vorzeichenwechsel prüfen - oder \\(f''(3)\\) berechnen",
+      "\\(f'(3)=0\\) als Begründung notieren - das ist das Kriterium",
+      "\\(f(3)\\) berechnen - am y-Wert erkennt man Hoch- von Tiefpunkt",
+      "Am GTR-Graphen ablesen und 'sieht man' schreiben"
+    ],
+    "correct": 0,
+    "back": "Richtig! Zwei gleichwertige Wege: <b>VZW von \\(f'\\)</b> mit Teststellen zwischen den Kandidaten, oder <b>f''-Kriterium</b> (\\(f''(3)<0\\Rightarrow\\) HP, \\(f''(3)>0\\Rightarrow\\) TP).<br><br>\\(f'=0\\) ist nur <b>notwendig</b> - bei \\(x^3\\) an der Stelle 0 gilt es auch, trotzdem gibt es dort keinen Extrempunkt. Der y-Wert gehört zur Antwort, begründet aber nichts, und 'sieht man am Graphen' zählt im Abi nicht als Begründung."
+  },
+  {
+    "type": "flashcard",
+    "front": "Extrempunkte in drei Schritten: Erst die Kandidaten über {{c1::\\(f'(x)=0\\)}}, dann die Art begründen über {{c2::den Vorzeichenwechsel von \\(f'\\)}} oder {{c3::das \\(f''\\)-Kriterium}}, zuletzt {{c4::die y-Werte}} berechnen.",
+    "back": "Die Antwort ist immer ein <b>Punkt \\((x_0\\mid f(x_0))\\)</b> mit Art. Beispiel \\(f(x)=x^3-3x^2-9x+2\\): Kandidaten 3 und −1, VZW-Tabelle, dann <b>HP \\((-1\\mid 7)\\), TP \\((3\\mid -25)\\)</b> - erst mit y-Werten ist die Aufgabe gelöst."
+  },
+  {
+    "type": "true-false",
+    "front": "Wahr oder falsch? Aus \\(f'(x_0)=0\\) folgt, dass der Graph von f an der Stelle \\(x_0\\) einen Hoch- oder Tiefpunkt hat.",
+    "answer": false,
+    "back": "Falsch! \\(f'(x_0)=0\\) ist nur <b>notwendig</b>, nicht hinreichend. Gegenbeispiel \\(f(x)=x^3\\) an \\(x_0=0\\): \\(f'(x)=3x^2\\), also \\(f'(0)=0\\) - aber \\(f'(x)>0\\) links und rechts von 0, f wächst überall streng. <b>Terrassenpunkt</b>, kein Extrempunkt.<br><br>Erst der Vorzeichenwechsel von \\(f'\\) (oder \\(f''(x_0)\\neq 0\\)) macht das Kriterium hinreichend."
+  },
+  {
+    "type": "flashcard",
+    "front": "Für \\(f(x)=(ax+b)\\cdot e^{cx}\\) gilt \\(f'(x)=e^{cx}\\cdot\\) {{c1::\\(a+c\\,(ax+b)\\)}}. Da \\(e^{cx}\\) {{c2::nie null}} wird, liefert nur {{c3::die Klammer}} die Extremstellen.",
+    "back": "Beispiel \\(f(x)=(2x-8)e^{0{,}5x}\\): Klammer \\(2+0{,}5(2x-8)=x-2\\), also Extremstelle <b>\\(x=2\\)</b>.<br><br>Der e-Term wird nie null - beim Lösen von \\(f'(x)=0\\) darfst du ihn weglassen. Vorsicht aber in die andere Richtung: Faktoren von \\(f\\) selbst (z. B. \\(2x-8\\)) sagen nichts über Extremstellen."
+  },
+  {
+    "type": "flashcard",
+    "front": "Bei \\(f(x)=a\\sin\\bigl[b(x-c)\\bigr]+d\\) (oder Kosinus) ist der Hochwert {{c1::\\(d+|a|\\)}}, der Tiefwert {{c2::\\(d-|a|\\)}} und die Periode {{c3::\\(\\tfrac{2\\pi}{b}\\)}}.",
+    "back": "Beispiel \\(f(x)=3\\sin\\bigl[2(x-\\tfrac{\\pi}{4})\\bigr]+1\\): Hochwert <b>4</b>, Tiefwert <b>−2</b>, Periode <b>\\(\\pi\\)</b>. Alle Extrempunkte stehen damit <b>ohne Ableitung</b> fest: hoch bei \\(\\tfrac{\\pi}{2}+\\pi k\\), tief bei \\(\\pi+\\pi k\\)."
+  },
+  {
+    "type": "true-false",
+    "front": "Wahr oder falsch? Zu einem vollständigen Extrempunkt gehören drei Angaben: die x-Stelle, der y-Wert \\(f(x_0)\\) und die Art (Hoch- oder Tiefpunkt).",
+    "answer": true,
+    "back": "Wahr! Die Antwort ist <b>\\((x_0\\mid f(x_0))\\) mit Art</b> - aus \\(x=-1\\) wird erst durch \\(f(-1)=7\\) der HP \\((-1\\mid 7)\\). Steht in der Aufgabe 'begründe jeweils die Art', gehört außerdem die Begründung (VZW oder f''-Kriterium) dazu.<br><br>Kandidat ist eine Zahl, Extrempunkt ist ein Punkt - der Unterschied kostet im Abi Punkte."
+  },
+  {
+    "type": "multiple-choice",
+    "front": "Riesenrad, Gondel startet unten: \\(h(t)=-15\\cos\\bigl(\\tfrac{\\pi}{6}t\\bigr)+16\\) (t in Minuten). Wann und in welcher Höhe liegt der höchste Punkt?",
+    "options": [
+      "Nach 6 Minuten in 31 m - eine halbe Umdrehung nach dem Start",
+      "Nach 12 Minuten in 31 m - eine volle Umdrehung nach dem Start",
+      "Nach 3 Minuten in 31 m - nach einem Viertel Umlauf",
+      "Sofort beim Start, denn \\(h(0)=16\\)"
+    ],
+    "correct": 0,
+    "back": "Richtig! Ablesen: Amplitude 15, Mittellinie \\(y=16\\), Periode \\(\\tfrac{2\\pi}{\\pi/6}=12\\) Minuten, Höchstwert <b>\\(16+15=31\\)</b>. Kosinus gleich −1 bei Argument \\(\\pi\\): <b>\\(t=6\\)</b>, also <b>HP \\((6\\mid 31)\\)</b>; Tiefpunkte \\((0\\mid 1)\\) und \\((12\\mid 1)\\).<br><br>Startet die Gondel unten, ist \\(t=0\\) ein <b>Tiefpunkt</b>. Die volle Periode (12 Minuten) bringt sie wieder nach <b>unten</b> - nach oben ist sie nach einer halben Umdrehung."
+  },
+  {
+    "type": "multiple-choice",
+    "front": "\\(f(x)=x^2 e^{-x}\\) auf dem Intervall \\([-1;4]\\). Wo nimmt f seinen größten Wert an?",
+    "options": [
+      "Am linken Rand: \\(f(-1)=e\\approx 2{,}72\\)",
+      "Am Hochpunkt \\((2\\mid 4e^{-2}\\approx 0{,}54)\\) - ein Hochpunkt ist immer das globale Maximum",
+      "Am rechten Rand \\(x=4\\)",
+      "Bei \\(x=0\\), denn dort gilt \\(f'(0)=0\\)"
+    ],
+    "correct": 0,
+    "back": "Richtig! Der einzige Hochpunkt ist <b>\\((2\\mid 0{,}54)\\)</b> - aber <b>\\(f(-1)=e\\approx 2{,}72\\)</b> ist fast fünfmal so groß. Das globale Maximum liegt <b>am Rand</b>. Kontrolle: \\(f(4)=16e^{-4}\\approx 0{,}29\\).<br><br>Regel: Auf abgeschlossenen Intervallen immer <b>\\(f(a)\\) und \\(f(b)\\) mitrechnen</b>. Ein lokaler Hochpunkt ist nicht automatisch global - diese Falle stand 2024 im Abi (GK B1, Raketenstart)."
+  },
+  {
+    "type": "multiple-choice",
+    "front": "Wie viele Hochpunkte hat \\(f(x)=3\\cos(2x)+2\\) auf \\([0;2\\pi]\\)?",
+    "options": [
+      "Drei: \\((0\\mid 5)\\), \\((\\pi\\mid 5)\\), \\((2\\pi\\mid 5)\\)",
+      "Einen: \\((0\\mid 5)\\)",
+      "Zwei: \\((\\tfrac{\\pi}{2}\\mid -1)\\) und \\((\\tfrac{3\\pi}{2}\\mid -1)\\)",
+      "Keinen - \\(3\\cos(2x)+2\\) schwankt nur, ohne Maximum"
+    ],
+    "correct": 0,
+    "back": "Richtig! Hochwert \\(2+3=5\\), Hochstellen aus \\(\\cos(2x)=1\\): \\(2x=2k\\pi\\), also <b>\\(x=\\pi k\\)</b>. Der Faktor 2 halbiert die Periode auf \\(\\pi\\), also auf \\([0;2\\pi]\\): <b>0, \\(\\pi\\), \\(2\\pi\\)</b> - drei Hochpunkte.<br><br>\\((\\tfrac{\\pi}{2}\\mid -1)\\) und \\((\\tfrac{3\\pi}{2}\\mid -1)\\) sind die <b>Tiefpunkte</b>: Wer sie als Hochpunkte nennt, verwechselt Wert und Art. Und sinusförmig heißt: Maximum und Minimum werden immer wieder angenommen."
+  },
+  {
+    "type": "flashcard",
+    "front": "Bei \\(f(x)=x^3-6x^2\\) gilt \\(f'(x)=3x^2-12x=3x\\,(x-4)\\). Die Kandidaten sind {{c1::\\(0\\) und \\(4\\)}} - wer nur die Klammer per pq-Formel löst oder das Ausklammern überspringt, verliert {{c2::den Kandidaten \\(x=0\\)}}.",
+    "back": "Satz vom Nullprodukt: <b>jeder Faktor einzeln null</b> - auch der ausgeklammerte x-Faktor liefert einen Kandidaten. Hier: <b>HP \\((0\\mid 0)\\), TP \\((4\\mid -32)\\)</b>.<br><br>Dieselbe Falle bei Grad 4: \\(f'(x)=12x(x^2+2x-3)\\) hat drei Kandidaten. Ohne Ausklammern fehlt \\(x=0\\) - und die VZW-Tabelle bricht auseinander."
+  },
+  {
+    "type": "true-false",
+    "front": "Wahr oder falsch? Wenn \\(f''(x_0)>0\\) gilt, dann hat der Graph von f an der Stelle \\(x_0\\) einen Tiefpunkt.",
+    "answer": false,
+    "back": "Falsch! \\(f''(x_0)>0\\) heißt nur: Der Graph ist dort <b>linksgekrümmt</b>. Zum Tiefpunkt braucht es zusätzlich <b>\\(f'(x_0)=0\\)</b>. Gegenbeispiel \\(f(x)=x^2+x\\) an \\(x_0=0\\): \\(f''(0)=2>0\\), aber \\(f'(0)=1\\neq 0\\) - linksgekrümmt und trotzdem steigend.<br><br>Deshalb steht im Kochrezept: Erst Kandidaten aus \\(f'=0\\), <b>dann</b> Art begründen - das f''-Kriterium setzt den Kandidaten bereits voraus."
+  }
+]

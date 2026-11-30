@@ -26,6 +26,7 @@ Der Trainer unterstützt selbstständige Wiederholung und Selbstkontrolle. Er be
 | Q1.3 (Sammeldeck) | [Trainer öffnen](https://schreeckkai.github.io/Lernkarten/trainer.html?deck=Q1.3) |
 | Q1.3 · e-Funktionen und Wachstum | [Trainer öffnen](https://schreeckkai.github.io/Lernkarten/trainer.html?deck=Q1.3/e-funktionen-wachstum) |
 | Q1.3 · Nullstellen | [Trainer öffnen](https://schreeckkai.github.io/Lernkarten/trainer.html?deck=Q1.3/nullstellen) |
+| Q1.3 · Extrempunkte | [Trainer öffnen](https://schreeckkai.github.io/Lernkarten/trainer.html?deck=Q1.3/extrempunkte) |
 | Graphisches Ableiten (E.2) | [Trainer öffnen](https://schreeckkai.github.io/Lernkarten/trainer.html?deck=E.2/graphisches-ableiten) |
 | Periodische Prozesse | [Trainer öffnen](https://schreeckkai.github.io/Lernkarten/trainer.html?deck=E5.1/periodische-prozesse) |
 | Ableitung von Sinus und Kosinus | [Trainer öffnen](https://schreeckkai.github.io/Lernkarten/trainer.html?deck=E.5.2/ableitung-sinus-kosinus) |
