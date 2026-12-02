@@ -1,0 +1,57 @@
+[
+  {
+    "type": "flashcard",
+    "front": "Die Formel von Bernoulli f\u00fcr die Wahrscheinlichkeit von genau \\(k\\) Treffern in einer Kette der L\u00e4nge \\(n\\) mit Trefferwahrscheinlichkeit \\(p\\) lautet {{c1::\\(P(X=k)=\\binom{n}{k}\\cdot p^{k}\\cdot(1-p)^{n-k}\\)}}.",
+    "back": "Der Binomialkoeffizient \\(\\binom{n}{k}\\) z\u00e4hlt die Wege ins Fach \\(k\\), der Faktor \\(p^{k}\\cdot(1-p)^{n-k}\\) ist das Gewicht eines einzelnen Pfades.<br><br>Erst z\u00e4hlen, dann wiegen: Beides zusammen ergibt die Wahrscheinlichkeit des Fachs."
+  },
+  {
+    "type": "true-false",
+    "front": "Wahr oder falsch? Am Galton-Brett mit \\(n\\) Reihen beschreibt \u201egenau \\(k\\) Treffer\u201c genau ein Fach, \u201emindestens \\(k\\) Treffer\u201c dagegen mehrere F\u00e4cher.",
+    "answer": true,
+    "back": "Wahr! \u201eGenau \\(k\\)\u201c ist das einzelne Fach \\(k\\). \u201eMindestens \\(k\\)\u201c umfasst die F\u00e4cher \\(k, k+1, \\dots, n\\), \u201eh\u00f6chstens \\(k\\)\u201c die F\u00e4cher \\(0, 1, \\dots, k\\).<br><br>Die Bernoulli-Formel berechnet immer nur ein Fach; mehrere F\u00e4cher m\u00fcssen addiert werden."
+  },
+  {
+    "type": "flashcard",
+    "front": "Am GTR hei\u00dft der Binomialkoeffizient \\(\\binom{6}{4}\\) {{c1::6 nCr 4}} und hat den Wert {{c2::15}}.",
+    "back": "\\(\\binom{6}{4}=15\\) z\u00e4hlt die Wege ins Fach 4 eines Bretts mit 6 Reihen: 15 verschiedene Pfade f\u00fchren zu genau 4 Treffern."
+  },
+  {
+    "type": "flashcard",
+    "front": "Ins Randfach \\(k=0\\) (kein Treffer) f\u00fchrt immer genau {{c1::ein}} Pfad. Deshalb gilt \\(P(X=0)={{c2::(1-p)^{n}}}\\) ohne Binomialkoeffizienten.",
+    "back": "Jeder Knick geht nach links, es gibt nur diesen einen Weg. Wegen \\(\\binom{n}{0}=1\\) f\u00e4llt der Vorfaktor weg.<br><br>Genauso ist \\(P(X=n)=p^{n}\\), weil auch ins rechte Randfach nur ein einziger Pfad f\u00fchrt."
+  },
+  {
+    "type": "true-false",
+    "front": "Wahr oder falsch? Wird \\(p\\) ge\u00e4ndert (etwa von 0,5 auf 0,7), \u00e4ndert sich auch die Anzahl der Wege ins Fach 2.",
+    "answer": false,
+    "back": "Falsch! Die Anzahl der Wege h\u00e4ngt nur von \\(n\\) und \\(k\\) ab: \\(\\binom{n}{k}\\) bleibt gleich.<br><br>Nur die Gewichte \\(p^{k}\\cdot(1-p)^{n-k}\\) drehen sich mit \\(p\\) mit, deshalb verschieben sich die Wahrscheinlichkeiten."
+  },
+  {
+    "type": "flashcard",
+    "front": "\u201eMindestens ein Treffer\u201c rechnet man \u00fcber das Gegenereignis: \\(P(X\\ge 1)={{c1::1-P(X=0)}}={{c2::1-(1-p)^{n}}}\\).",
+    "back": "Das Ereignis selbst umfasst die F\u00e4cher 1 bis \\(n\\), das Gegenteil nur das einzelne Randfach 0.<br><br>Beispiel: f\u00fcnf W\u00fcrfe mit Trefferwahrscheinlichkeit 0,2: \\(P(X\\ge 1)=1-0{,}8^{5}\\approx 0{,}672\\)."
+  },
+  {
+    "type": "multiple-choice",
+    "front": "Welche drei Bedingungen m\u00fcssen f\u00fcr eine Bernoulli-Kette erf\u00fcllt sein?",
+    "options": [
+      "Zwei Ausg\u00e4nge pro Durchgang, feste Trefferwahrscheinlichkeit, unabh\u00e4ngige Durchg\u00e4nge",
+      "Zwei Ausg\u00e4nge, wechselnde Trefferwahrscheinlichkeit, unabh\u00e4ngige Durchg\u00e4nge",
+      "Zwei Ausg\u00e4nge, feste Trefferwahrscheinlichkeit, Durchg\u00e4nge in fester Reihenfolge",
+      "Beliebig viele Ausg\u00e4nge, feste Trefferwahrscheinlichkeit, unabh\u00e4ngige Durchg\u00e4nge"
+    ],
+    "correct": 0,
+    "back": "Genau zwei Ausg\u00e4nge (Treffer / Niete), in jedem Durchgang die gleiche Trefferwahrscheinlichkeit \\(p\\), und die Durchg\u00e4nge d\u00fcrfen einander nicht beeinflussen.<br><br>Am Brett: gleicher Knick an jedem Nagel, kein Nagel wei\u00df vom vorherigen."
+  },
+  {
+    "type": "true-false",
+    "front": "Wahr oder falsch? Beim Gl\u00fccksrad mit Gewinnwahrscheinlichkeit 0,25 berechnet der Term \\(\\binom{12}{3}\\cdot 0{,}75^{3}\\cdot 0{,}25^{9}\\) die Wahrscheinlichkeit von genau drei Gewinnen in 12 Drehungen.",
+    "answer": false,
+    "back": "Falsch! Der Term vertauscht Treffer und Niete: Die hohe Wahrscheinlichkeit 0,75 steht in der Treffer-Potenz.<br><br>Richtig f\u00fcr genau 3 Gewinne: \\(\\binom{12}{3}\\cdot 0{,}25^{3}\\cdot 0{,}75^{9}\\). Wegen \\(\\binom{12}{3}=\\binom{12}{9}\\) berechnet der gezeigte Term stattdessen genau 9 Gewinne."
+  },
+  {
+    "type": "flashcard",
+    "front": "Ein Brett hat \\(n=8\\) Reihen, die Kugel knickt mit \\(p=\\frac{1}{6}\\) nach rechts (Treffer). F\u00fcr das Fach 2 gilt \\(P(X=2)={{c1::\\binom{8}{2}\\cdot\\left(\\frac{1}{6}\\right)^{2}\\cdot\\left(\\frac{5}{6}\\right)^{6}}}\\).",
+    "back": "\\(\\binom{8}{2}=28\\) Wege, jeder wiegt \\(\\left(\\frac{1}{6}\\right)^{2}\\cdot\\left(\\frac{5}{6}\\right)^{6}\\approx 0{,}0093\\).<br><br>Also \\(P(X=2)=28\\cdot 0{,}0093\\approx 0{,}26\\): rund ein Viertel aller Kugeln landet im Fach 2."
+  }
+]
