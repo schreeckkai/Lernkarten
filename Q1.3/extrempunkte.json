@@ -54,7 +54,7 @@
       "Teststellen links und rechts von 3 in \\(f'\\) einsetzen und den Vorzeichenwechsel prüfen - oder \\(f''(3)\\) berechnen",
       "\\(f'(3)=0\\) als Begründung notieren - das ist das Kriterium",
       "\\(f(3)\\) berechnen - am y-Wert erkennt man Hoch- von Tiefpunkt",
-      "Am GTR-Graphen ablesen und 'sieht man' schreiben"
+      "Am WTR-Graphen ablesen und 'sieht man' schreiben"
     ],
     "correct": 0,
     "back": "Richtig! Zwei gleichwertige Wege: <b>VZW von \\(f'\\)</b> mit Teststellen zwischen den Kandidaten, oder <b>f''-Kriterium</b> (\\(f''(3)<0\\Rightarrow\\) HP, \\(f''(3)>0\\Rightarrow\\) TP).<br><br>\\(f'=0\\) ist nur <b>notwendig</b> - bei \\(x^3\\) an der Stelle 0 gilt es auch, trotzdem gibt es dort keinen Extrempunkt. Der y-Wert gehört zur Antwort, begründet aber nichts, und 'sieht man am Graphen' zählt im Abi nicht als Begründung."

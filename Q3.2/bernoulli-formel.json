@@ -12,7 +12,7 @@
   },
   {
     "type": "flashcard",
-    "front": "Am GTR hei\u00dft der Binomialkoeffizient \\(\\binom{6}{4}\\) {{c1::6 nCr 4}} und hat den Wert {{c2::15}}.",
+    "front": "Am WTR hei\u00dft der Binomialkoeffizient \\(\\binom{6}{4}\\) {{c1::6 nCr 4}} und hat den Wert {{c2::15}}.",
     "back": "\\(\\binom{6}{4}=15\\) z\u00e4hlt die Wege ins Fach 4 eines Bretts mit 6 Reihen: 15 verschiedene Pfade f\u00fchren zu genau 4 Treffern."
   },
   {

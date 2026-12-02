@@ -184,7 +184,7 @@
       ]);
     }
 
-    const url = deckName + '.json';
+    const url = deckName + '.json?v=' + Date.now(); // Cache-Buster: Deck immer frisch laden
     console.log('Lade Karten von:', url);
 
     return fetch(url)

@@ -18,10 +18,10 @@
       "Substitution \\(z=x^2\\), pq-Formel, dann Rücksubstitution",
       "pq-Formel direkt mit \\(p=-5\\), \\(q=4\\) auf \\(x^4\\) und \\(x^2\\)",
       "x ausklammern, denn der niedrigste Term enthält ein \\(x^2\\)",
-      "Nullstellen am GTR ablesen und runden"
+      "Nullstellen am WTR ablesen und runden"
     ],
     "correct": 0,
-    "back": "Richtig! \\(z=x^2\\) ergibt \\(z^2-5z+4=0\\), also \\(z_1=4\\) und \\(z_2=1\\). Rücksubstitution: <b>\\(x=\\pm2\\) und \\(x=\\pm1\\)</b>.<br><br>Nur gerade Potenzen sind das Substitutionsmuster. x ausklammern scheitert am Absolutglied 4, und der GTR verliert die exakten Werte."
+    "back": "Richtig! \\(z=x^2\\) ergibt \\(z^2-5z+4=0\\), also \\(z_1=4\\) und \\(z_2=1\\). Rücksubstitution: <b>\\(x=\\pm2\\) und \\(x=\\pm1\\)</b>.<br><br>Nur gerade Potenzen sind das Substitutionsmuster. x ausklammern scheitert am Absolutglied 4, und der WTR verliert die exakten Werte."
   },
   {
     "type": "multiple-choice",
@@ -30,7 +30,7 @@
       "Satz vom Nullprodukt: jeden Faktor einzeln null setzen",
       "Erst ausmultiplizieren, dann pq-Formel anwenden",
       "Substitution \\(z=x^2\\), denn es gibt quadratische Terme",
-      "Lösungskandidaten raten und mit dem GTR prüfen"
+      "Lösungskandidaten raten und mit dem WTR prüfen"
     ],
     "correct": 0,
     "back": "Richtig! \\(x+1=0\\) oder \\((x-2)^2=0\\), also <b>x = -1 und x = 2</b>. Bei 2 berührt der Graph die x-Achse nur, weil der Faktor quadratisch ist.<br><br>Ausmultiplizieren ergibt \\(x^3-3x^2+4\\) - Grad 3, die pq-Formel greift nicht mehr. Wer eine Produktform vorfindet, <b>rechnet damit direkt weiter</b>."
@@ -42,22 +42,22 @@
       "e-Faktor ist nie null, also \\(x^2-4=0\\) lösen: \\(x=\\pm2\\)",
       "\\(e^{0{,}5x}=0\\) nach x auflösen (mit ln)",
       "Ausmultiplizieren und pq-Formel anwenden",
-      "Nur mit dem GTR näherungsweise bestimmen"
+      "Nur mit dem WTR näherungsweise bestimmen"
     ],
     "correct": 0,
-    "back": "Richtig! \\(e^{0{,}5x}>0\\) für alle x. Nach dem Satz vom Nullprodukt gilt <b>\\(x^2-4=0\\iff x=\\pm2\\)</b>.<br><br>\\(\\ln 0\\) existiert nicht - der e-Faktor wird nie null, er liefert nie eine Nullstelle. Und Produktdarstellungen sind exakt lösbar, hier braucht es keinen GTR."
+    "back": "Richtig! \\(e^{0{,}5x}>0\\) für alle x. Nach dem Satz vom Nullprodukt gilt <b>\\(x^2-4=0\\iff x=\\pm2\\)</b>.<br><br>\\(\\ln 0\\) existiert nicht - der e-Faktor wird nie null, er liefert nie eine Nullstelle. Und Produktdarstellungen sind exakt lösbar, hier braucht es keinen WTR."
   },
   {
     "type": "multiple-choice",
     "front": "Gegeben ist \\(f(x)=e^{x-2}+2x-5\\). Welcher Weg führt zur Nullstelle?",
     "options": [
-      "Kandidat einsetzen (z. B. \\(x=2\\)) und Eindeutigkeit über \\(f'>0\\) zeigen - sonst GTR-Näherung",
+      "Kandidat einsetzen (z. B. \\(x=2\\)) und Eindeutigkeit über \\(f'>0\\) zeigen - sonst WTR-Näherung",
       "Satz vom Nullprodukt auf die beiden Summanden anwenden",
       "pq-Formel mit \\(p=2\\), \\(q=-5\\)",
       "ln auf beide Seiten anwenden und nach x auflösen"
     ],
     "correct": 0,
-    "back": "Richtig! <b>\\(f(2)=e^0+4-5=0\\)</b> und \\(f'(x)=e^{x-2}+2>0\\): streng monoton wachsend, also ist x = 2 die einzige Nullstelle.<br><br>Das ist das Abi-Muster bei Summen aus e-Funktion und Polynom: <b>prüfen statt berechnen</b> - Kandidat einsetzen oder GTR. Nullprodukt, pq-Formel und ln greifen bei Summen nicht."
+    "back": "Richtig! <b>\\(f(2)=e^0+4-5=0\\)</b> und \\(f'(x)=e^{x-2}+2>0\\): streng monoton wachsend, also ist x = 2 die einzige Nullstelle.<br><br>Das ist das Abi-Muster bei Summen aus e-Funktion und Polynom: <b>prüfen statt berechnen</b> - Kandidat einsetzen oder WTR. Nullprodukt, pq-Formel und ln greifen bei Summen nicht."
   },
   {
     "type": "flashcard",
@@ -67,7 +67,7 @@
   {
     "type": "flashcard",
     "front": "Vor der pq-Formel wird die Gleichung auf die Form {{c1::\\(x^2+px+q=0\\)}} normiert, also durch den Vorfaktor geteilt. Dann gilt {{c2::\\(x_{1,2}=-\\tfrac{p}{2}\\pm\\sqrt{\\left(\\tfrac{p}{2}\\right)^2-q}\\)}}.",
-    "back": "Beispiel \\(2x^2-4x+1=0\\): normiert \\(x^2-2x+0{,}5=0\\), also \\(x=1\\pm\\sqrt{0{,}5}=1\\pm\\tfrac{1}{2}\\sqrt{2}\\).<br><br><b>Exakt angeben, nicht runden</b> - die pq-Formel liefert die exakten Werte, der GTR nur Näherungen wie \\(x\\approx0{,}29\\)."
+    "back": "Beispiel \\(2x^2-4x+1=0\\): normiert \\(x^2-2x+0{,}5=0\\), also \\(x=1\\pm\\sqrt{0{,}5}=1\\pm\\tfrac{1}{2}\\sqrt{2}\\).<br><br><b>Exakt angeben, nicht runden</b> - die pq-Formel liefert die exakten Werte, der WTR nur Näherungen wie \\(x\\approx0{,}29\\)."
   },
   {
     "type": "flashcard",
@@ -90,12 +90,12 @@
       "Wenn die Gleichung symmetrisch zur y-Achse ist"
     ],
     "correct": 0,
-    "back": "Richtig! \\(x^3-4x^2+3x\\): alle Terme enthalten x, also \\(x(x^2-4x+3)\\).<br><br>Gegenbeispiel \\(x^3-3x^2+4\\): Das Absolutglied 4 verhindert das Ausklammern. Solche Grad-3-Gleichungen löst du dann über <b>Kandidat prüfen oder GTR</b> - nicht über pq-Formel."
+    "back": "Richtig! \\(x^3-4x^2+3x\\): alle Terme enthalten x, also \\(x(x^2-4x+3)\\).<br><br>Gegenbeispiel \\(x^3-3x^2+4\\): Das Absolutglied 4 verhindert das Ausklammern. Solche Grad-3-Gleichungen löst du dann über <b>Kandidat prüfen oder WTR</b> - nicht über pq-Formel."
   },
   {
     "type": "flashcard",
     "front": "Gleichungen mit nur geraden Potenzen (\\(x^4\\) und \\(x^2\\)) löst du mit der Substitution {{c1::\\(z=x^2\\)}}. Zulässig sind nur Hilfslösungen mit {{c2::\\(z\\ge0\\)}}, und die Rücksubstitution liefert {{c3::\\(x=\\pm\\sqrt{z}\\)}}.",
-    "back": "Beispiel \\(x^4+3x^2-4\\): \\(z^2+3z-4=0\\) liefert \\(z=1\\) (zulässig) und \\(z=-4\\) (unzulässig), also <b>\\(x=\\pm1\\)</b>.<br><br>Typischer Fehler: nur \\(x=+\\sqrt{z}\\) statt beider Vorzeichen. Probe am GTR: \\(f(-1)=f(1)=0\\) - zwei Nullstellen, nicht eine."
+    "back": "Beispiel \\(x^4+3x^2-4\\): \\(z^2+3z-4=0\\) liefert \\(z=1\\) (zulässig) und \\(z=-4\\) (unzulässig), also <b>\\(x=\\pm1\\)</b>.<br><br>Typischer Fehler: nur \\(x=+\\sqrt{z}\\) statt beider Vorzeichen. Probe am WTR: \\(f(-1)=f(1)=0\\) - zwei Nullstellen, nicht eine."
   },
   {
     "type": "multiple-choice",
@@ -130,6 +130,6 @@
     "type": "true-false",
     "front": "Wahr oder falsch? Bei einer Summe wie \\(h(x)=e^{0{,}5x}+4\\) darfst du nicht von den Nullstellen der Summanden auf die Nullstellen der Summe schließen; das Produktargument (e-Faktor ist nie null) greift nur bei Produkten.",
     "answer": true,
-    "back": "Wahr! \\(e^{0{,}5x}>0\\) impliziert \\(h(x)>4\\) - <b>keine Nullstelle</b>, obwohl der eine Summand für sich genommen null werden könnte (bei geeigneten Termen).<br><br>Produkte: \\(e^{0{,}5x}(x^2-4)=0\\iff x^2-4=0\\). Summen: Kandidat einsetzen oder GTR. Diese Trennung ist genau der Unterschied zwischen Spalte 5 und Spalte 6 der Nullstellen-Map."
+    "back": "Wahr! \\(e^{0{,}5x}>0\\) impliziert \\(h(x)>4\\) - <b>keine Nullstelle</b>, obwohl der eine Summand für sich genommen null werden könnte (bei geeigneten Termen).<br><br>Produkte: \\(e^{0{,}5x}(x^2-4)=0\\iff x^2-4=0\\). Summen: Kandidat einsetzen oder WTR. Diese Trennung ist genau der Unterschied zwischen Spalte 5 und Spalte 6 der Nullstellen-Map."
   }
 ]
