@@ -203,14 +203,14 @@
   // ==================================================
   function renderCloze(html) {
     if (typeof html !== 'string') return '';
-    return html.replace(/\{\{c\d+::([^}:]+?)(?:::([^}]+?))?\}\}/g,
+    return html.replace(/\{\{c\d+::([\s\S]+?)\}\}(?!\})/g,
       (match, solution) =>
         `<span class="cloze" onclick="event.stopPropagation(); this.classList.toggle('revealed');">${solution}</span>`);
   }
 
   function renderClozeRevealed(html) {
     if (typeof html !== 'string') return '';
-    return html.replace(/\{\{c\d+::([^}:]+?)(?:::([^}]+?))?\}\}/g,
+    return html.replace(/\{\{c\d+::([\s\S]+?)\}\}(?!\})/g,
       (match, solution) => `<span class="cloze revealed">${solution}</span>`);
   }
 
