@@ -197,7 +197,7 @@
         try { data = JSON.parse(text); }
         catch(e) { throw new Error('JSON-Fehler in ' + url + ': ' + e.message); }
         // Over-Escaping normalisieren: doppelte Backslashes vor ( ) [ ] \ und Buchstaben -> einfach
-        const norm = (s) => (typeof s === 'string') ? s.replace(/\\(?=[()\[\]a-zA-Z])/g, '\') : s;
+        const norm = (s) => (typeof s === 'string') ? s.replace(/\\(?=[()\[\]a-zA-Z])/g, '\\') : s;
         if (Array.isArray(data)) data.forEach(c => {
           ['front', 'back'].forEach(k => { c[k] = norm(c[k]); });
           if (Array.isArray(c.options)) c.options = c.options.map(norm);
@@ -209,31 +209,70 @@
   // ==================================================
   // 2) RENDERING (Cloze + Math)
   // ==================================================
-  function renderCloze(html) {
-    if (typeof html !== 'string') return '';
-    return html.replace(/\{\{c\d+::([\s\S]+?)\}\}(?!\})/g,
-      (match, solution) =>
-        `<span class="cloze" onclick="event.stopPropagation(); this.classList.toggle('revealed');">${solution}</span>`);
-  }
-
-  function renderClozeRevealed(html) {
-    if (typeof html !== 'string') return '';
-    return html.replace(/\{\{c\d+::([\s\S]+?)\}\}(?!\})/g,
-      (match, solution) => `<span class="cloze revealed">${solution}</span>`);
-  }
-
-  function renderMath() {
-    if (window.renderMathInElement) {
-      try {
-        renderMathInElement(document.getElementById('card-content'), {
-          delimiters: [
-            {left: "\\(", right: "\\)", display: false},
-            {left: "\\[", right: "\\]", display: true}
-          ],
-          throwOnError: false
-        });
-      } catch(e) { console.warn('KaTeX:', e); }
+  // Math per katex.renderToString rendern (Delimiter muessen in einem Textnode liegen)
+  function katexRender(tex, displayMode) {
+    if (window.katex) {
+      try { return window.katex.renderToString(tex, { displayMode: !!displayMode, throwOnError: false }); }
+      catch(e) { console.warn('KaTeX:', e); }
     }
+    return tex;
+  }
+
+  function mathToHtml(s) {
+    if (typeof s !== 'string') return s;
+    return s
+      .replace(/\\\[([\s\S]+?)\\\]/g, (m, tex) => katexRender(tex, true))
+      .replace(/\\\(([\s\S]+?)\\\)/g, (m, tex) => katexRender(tex, false));
+  }
+
+  // Cloze + Math in einem Durchgang: Clozes zuerst durch Platzhalter sichern,
+  // dann in Math-/Textsegmente splitten und rendern, dann Cloze-Spans einsetzen.
+  function renderCard(text, revealAll) {
+    if (typeof text !== 'string') return '';
+    const NUL = String.fromCharCode(0);
+    const clozes = [];
+    const CLOZE_RE = /\{\{c\d+::([\s\S]+?)\}\}(?!\})/g;
+    const PH_RE = new RegExp(NUL + '(\\d+)' + NUL, 'g');
+    let s = text.replace(CLOZE_RE, (m, sol) => {
+      clozes.push(sol);
+      return NUL + (clozes.length - 1) + NUL;
+    });
+    const clozeSpan = (inner) =>
+      revealAll
+        ? '<span class="cloze revealed">' + inner + '</span>'
+        : '<span class="cloze" onclick="event.stopPropagation(); this.classList.toggle(\'revealed\');">' + inner + '</span>';
+    const solTextHtml = (i) => mathToHtml(clozes[i]);
+    const solMathHtml = (i) => {
+      const sol = clozes[i].replace(/^\\\[|\\\]$|^\\\(|\\\)$/g, '');
+      return katexRender(sol, false);
+    };
+    // Textsegment: HTML-Rohtext, Platzhalter -> Cloze-Spans (Lösung evtl. mit Math)
+    const renderTextSeg = (seg) => seg.replace(PH_RE, (m, i) => clozeSpan(solTextHtml(+i)));
+    // Mathsegment: an Platzhaltern splitten, Teilstücke einzeln rendern
+    const renderMathSeg = (tex, display) => {
+      let out = '', last = 0, m;
+      PH_RE.lastIndex = 0;
+      while ((m = PH_RE.exec(tex)) !== null) {
+        const before = tex.slice(last, m.index);
+        if (before) out += katexRender(before, display);
+        out += clozeSpan(solMathHtml(+m[1]));
+        last = m.index + m[0].length;
+      }
+      const after = tex.slice(last);
+      if (after) out += katexRender(after, display);
+      return out;
+    };
+    // Gesamttext in Math- und Textsegmente splitten
+    let out = '', last = 0, m;
+    const SEG_RE = /\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)/g;
+    while ((m = SEG_RE.exec(s)) !== null) {
+      out += renderTextSeg(s.slice(last, m.index));
+      if (m[1] !== undefined) out += renderMathSeg(m[1], true);
+      else out += renderMathSeg(m[2], false);
+      last = m.index + m[0].length;
+    }
+    out += renderTextSeg(s.slice(last));
+    return out;
   }
 
   function renderMCFront(card) {
@@ -327,14 +366,14 @@
     if (!card) { contentDiv.innerHTML = '<div class="error-box">Keine Karte gefunden.</div>'; return; }
 
     if (showingFront) {
-      contentDiv.innerHTML = renderCloze(card.front || '');
+      contentDiv.innerHTML = renderCard(card.front || '', false);
       if (card.type === 'multiple-choice' && Array.isArray(card.options)) {
         contentDiv.innerHTML += renderMCFront(card);
       } else if (card.type === 'true-false') {
         contentDiv.innerHTML += renderTFFront(card);
       }
     } else {
-      contentDiv.innerHTML = renderClozeRevealed(card.back || '');
+      contentDiv.innerHTML = renderCard(card.back || '', true);
     }
 
     counterDiv.innerText = `Karte ${currentIndex + 1} / ${deck.length}  •  Block ${blockIndex + 1} / ${totalBlocks()}`;
@@ -342,7 +381,6 @@
     btnFlip.disabled = false;
     btnNext.disabled = false;
 
-    setTimeout(renderMath, 50);
     setTimeout(initAllDynamic, 80);
   }
 
