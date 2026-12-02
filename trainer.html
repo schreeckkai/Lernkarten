@@ -193,8 +193,16 @@
         return r.text();
       })
       .then(text => {
-        try { return JSON.parse(text); }
+        let data;
+        try { data = JSON.parse(text); }
         catch(e) { throw new Error('JSON-Fehler in ' + url + ': ' + e.message); }
+        // Over-Escaping normalisieren: doppelte Backslashes vor ( ) [ ] \ und Buchstaben -> einfach
+        const norm = (s) => (typeof s === 'string') ? s.replace(/\\(?=[()\[\]a-zA-Z])/g, '\') : s;
+        if (Array.isArray(data)) data.forEach(c => {
+          ['front', 'back'].forEach(k => { c[k] = norm(c[k]); });
+          if (Array.isArray(c.options)) c.options = c.options.map(norm);
+        });
+        return data;
       });
   }
 
