@@ -285,7 +285,7 @@
     let html = '<div class="mc-options">';
     order.forEach(i => {
       const correct = i === card.correct;
-      html += '<button class="mc-opt" data-mc="' + (correct ? 'correct' : 'wrong') + '" onclick="event.stopPropagation(); checkMC(this, ' + correct + ');">' + options[i] + '</button>';
+      html += '<button class="mc-opt" data-mc="' + (correct ? 'correct' : 'wrong') + '" onclick="event.stopPropagation(); checkMC(this, ' + correct + ');">' + renderCard(options[i], false) + '</button>';
     });
     html += '<div data-mc-feedback class="mc-feedback" role="status"></div></div>';
     return html;
