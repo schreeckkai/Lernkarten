@@ -212,6 +212,8 @@
   // Math per katex.renderToString rendern (Delimiter muessen in einem Textnode liegen)
   function katexRender(tex, displayMode) {
     if (window.katex) {
+      // HTML-Entities innerhalb von Mathe-Segmenten dekodieren (&lt; &gt; &quot;), sonst ParseError
+      tex = tex.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
       try { return window.katex.renderToString(tex, { displayMode: !!displayMode, throwOnError: false }); }
       catch(e) { console.warn('KaTeX:', e); }
     }
